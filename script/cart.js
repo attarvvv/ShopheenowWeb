@@ -19,7 +19,7 @@ function saveCartData(cart) {
 
 function updateQuantity(id, change) {
   let cart = getCartData();
-  const item = cart.find((item) => item.id === id);
+  const item = cart.find((item) => item.id === id); ad
   if (!item) return;
 
   item.qty += change;

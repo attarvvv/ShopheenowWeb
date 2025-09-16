@@ -1,11 +1,12 @@
-let allProducts = []; // Simpan data global
+let allProducts = [];
 
+// Ambil data dari API
 async function ambilData() {
   try {
     const response = await fetch("https://fakestoreapi.com/products");
     const data = await response.json();
-    allProducts = data; // Simpan semua produk
-    renderProducts(allProducts); // Tampilkan semua dulu
+    allProducts = data;
+    renderProducts(allProducts);
   } catch (error) {
     console.error("Data Error:", error);
   }
@@ -22,15 +23,11 @@ function renderProducts(products) {
 
     card.innerHTML = `
       <div class="flex justify-center mb-4">
-        <img src="${product.image}" alt="${
-      product.title
-    }" class="w-48 h-48 object-contain" />
+        <img src="${product.image}" alt="${product.title}" class="w-48 h-48 object-contain" />
       </div>
       <h3 class="text-lg font-semibold mb-2">${product.title}</h3>
       <p class="text-sm text-gray-600 mb-1">1 Colour Available</p>
-      <p class="text-gray-800 font-medium mb-2">Rp. ${product.price.toLocaleString(
-        "id-ID"
-      )}</p>
+      <p class="text-gray-800 font-medium mb-2">Rp. ${product.price.toLocaleString("id-ID")}</p>
       <p class="text-yellow-500 text-sm mb-4">★★★★☆</p>
     `;
 
@@ -81,6 +78,6 @@ document.addEventListener("DOMContentLoaded", () => {
       renderProducts(filtered);
     });
   }
-});
 
-ambilData();
+  ambilData(); // load data pertama kali
+});
